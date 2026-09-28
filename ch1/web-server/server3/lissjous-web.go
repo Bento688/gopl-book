@@ -38,34 +38,6 @@ type LissajousConfig struct {
 }
 
 func main() {
-	handler := func(w http.ResponseWriter, r *http.Request) {
-		if err := r.ParseForm(); err != nil {
-			log.Print(err)
-		}
-
-		if r.URL.Query().Has("cycles") {
-
-			queryValues := r.URL.Query()
-			cycles, err := strconv.Atoi(queryValues.Get("cycles"))
-			if err != nil {
-				fmt.Fprint(w, err)
-				return
-			}
-
-			config := LissajousConfig{
-				w:      w,
-				cycles: cycles,
-			}
-
-			lissajous(config)
-		}
-
-		config := LissajousConfig{
-			w:      w,
-			cycles: 5,
-		}
-		lissajous(config)
-	}
 	http.HandleFunc("/", handler)
 	http.HandleFunc("/count", counter)
 	log.Fatal(http.ListenAndServe("localhost:8000", nil))
@@ -76,6 +48,35 @@ func counter(w http.ResponseWriter, r *http.Request) {
 	mu.Lock()
 	fmt.Fprintf(w, "Count %d\n", count)
 	mu.Unlock()
+}
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	if err := r.ParseForm(); err != nil {
+		log.Print(err)
+	}
+
+	if r.URL.Query().Has("cycles") {
+
+		queryValues := r.URL.Query()
+		cycles, err := strconv.Atoi(queryValues.Get("cycles"))
+		if err != nil {
+			fmt.Fprint(w, err)
+			return
+		}
+
+		config := LissajousConfig{
+			w:      w,
+			cycles: cycles,
+		}
+
+		lissajous(config)
+	}
+
+	config := LissajousConfig{
+		w:      w,
+		cycles: 5,
+	}
+	lissajous(config)
 }
 
 func lissajous(config LissajousConfig) {
