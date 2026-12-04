@@ -38,6 +38,19 @@ func PopCountShiftVal(x int64) int {
 	return count
 }
 
+// x&(x-1) clears right most non zero bit
+// as long as it is still clearing, increment a number
+// still clearing -> resulting result & 1 is not zero
+func PopCountShiftRightMost(x int64) int {
+	var bits int
+	for x != 0 { 
+		x = x & (x-1)
+		bits++
+	}
+	return bits
+}
+
+
 func BoolToInt(b bool) int {
 	var i int
 

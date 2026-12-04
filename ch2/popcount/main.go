@@ -26,4 +26,5 @@ func main() {
 	fmt.Printf("Number of bits (Lookup) in %d is: %d\n", num, util.PopCount(int64(num)))
 	fmt.Printf("Number of bits (Shift) in %d is: %d\n", num, util.PopCountShift(int64(num)))
 	fmt.Printf("Number of bits (Shift value) in %d is: %d\n", num, util.PopCountShiftVal(int64(num)))
+	fmt.Printf("Number of bits (Right Most) in %d is: %d\n", num, util.PopCountShiftRightMost(int64(num)))
 }
