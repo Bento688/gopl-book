@@ -34,7 +34,7 @@ func main() {
 
 	err := appendToFile(header)
 	if err != nil {
-		fmt.Printf("Error: %v", err)	
+		fmt.Printf("Error: %v", err)
 		os.Exit(1)
 	}
 
@@ -47,7 +47,7 @@ func main() {
 
 	err = appendToFile("</svg>")
 	if err != nil {
-		fmt.Printf("Error: %v", err)	
+		fmt.Printf("Error: %v", err)
 		os.Exit(1)
 	}
 }
@@ -67,7 +67,7 @@ func getMinMaxHeight() {
 				maxHeight = avgZ
 			}
 
-			if avgZ < minHeight{
+			if avgZ < minHeight  {
 				minHeight = avgZ
 			}
 		}
@@ -89,10 +89,10 @@ func appendPolygonsToFile() {
 			value := fmt.Sprintf("<polygon points='%g,%g,%g,%g,%g,%g,%g,%g' stroke='%s'/>\n", ax, ay, bx, by, cx, cy, dx, dy, color)
 			err := appendToFile(value)
 			if err != nil {
-				fmt.Printf("Error: %v", err)	
+				fmt.Printf("Error: %v", err)
 				os.Exit(1)
 			}
-		} 
+		}
 	}
 }
 
@@ -163,7 +163,7 @@ func calculateColor(z float64) string {
 	position := (z - minHeight) / (maxHeight - minHeight)
 
 	red := int(position * 255)
-	blue := int ((1 - position) * 255)
+	blue := int((1 - position) * 255)
 
 	color := fmt.Sprintf("#%02x00%02x", red, blue)
 
