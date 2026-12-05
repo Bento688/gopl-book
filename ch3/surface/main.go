@@ -20,13 +20,16 @@ const (
 var sin30, cos30 = math.Sin(angle), math.Cos(angle) // sin(30°), cos(30°)
 var filename = "pic.svg"
 
+var maxHeight = math.Inf(-1)
+var minHeight = math.Inf(1)
+
 func main() {
 	if checkFile() != true {
 		os.Exit(1)
 	}
 
 	header := fmt.Sprintf("<svg xmlns='http://www.w3.org/2000/svg' "+
-		"style ='stroke: grey; fill: white; stroke-width: 0.7' "+
+		"style ='fill: white; stroke-width: 0.7' "+
 		"width='%d' height='%d'>", width, height)
 
 	err := appendToFile(header)
@@ -35,26 +38,61 @@ func main() {
 		os.Exit(1)
 	}
 
-	for i := range cells {
-		for j := range cells {
-			ax, ay := corner(i+1, j)
-			bx, by := corner(i, j)
-			cx, cy := corner(i, j+1)
-			dx, dy := corner(i+1, j+1)
+	// first pass
+	// get min and max height
+	getMinMaxHeight()
 
-			value := fmt.Sprintf("<polygon points='%g,%g,%g,%g,%g,%g,%g,%g'/>\n", ax, ay, bx, by, cx, cy, dx, dy)
-			err := appendToFile(value)
-			if err != nil {
-				fmt.Printf("Error: %v", err)	
-				os.Exit(1)
-			}
-		}
-	}
+	// second pass
+	appendPolygonsToFile()
 
 	err = appendToFile("</svg>")
 	if err != nil {
 		fmt.Printf("Error: %v", err)	
 		os.Exit(1)
+	}
+}
+
+// first pass
+func getMinMaxHeight() {
+	for i := range cells {
+		for j := range cells {
+			_, _, az := corner(i+1, j)
+			_, _, bz := corner(i, j)
+			_, _, cz := corner(i, j+1)
+			_, _, dz := corner(i+1, j+1)
+
+			avgZ := (az + bz + cz + dz) / 4
+
+			if avgZ > maxHeight {
+				maxHeight = avgZ
+			}
+
+			if avgZ < minHeight{
+				minHeight = avgZ
+			}
+		}
+	}
+}
+
+// second pass
+func appendPolygonsToFile() {
+	for i := range cells {
+		for j := range cells {
+			ax, ay, az := corner(i+1, j)
+			bx, by, bz := corner(i, j)
+			cx, cy, cz := corner(i, j+1)
+			dx, dy, dz := corner(i+1, j+1)
+
+			avgZ := (az + bz + cz + dz) / 4
+			color := calculateColor(avgZ)
+
+			value := fmt.Sprintf("<polygon points='%g,%g,%g,%g,%g,%g,%g,%g' stroke='%s'/>\n", ax, ay, bx, by, cx, cy, dx, dy, color)
+			err := appendToFile(value)
+			if err != nil {
+				fmt.Printf("Error: %v", err)	
+				os.Exit(1)
+			}
+		} 
 	}
 }
 
@@ -120,7 +158,19 @@ func appendToFile(val string) (err error) {
 	return nil
 }
 
-func corner(i, j int) (float64, float64) {
+func calculateColor(z float64) string {
+	// the factor between 0 and 1
+	position := (z - minHeight) / (maxHeight - minHeight)
+
+	red := int(position * 255)
+	blue := int ((1 - position) * 255)
+
+	color := fmt.Sprintf("#%02x00%02x", red, blue)
+
+	return color
+}
+
+func corner(i, j int) (float64, float64, float64) {
 	// Find point (x,y) at corner of cell (i,j)
 	x := xyrange * (float64(i)/cells - 0.5)
 	y := xyrange * (float64(j)/cells - 0.5)
@@ -132,7 +182,7 @@ func corner(i, j int) (float64, float64) {
 	sx := width/2 + (x-y)*cos30*xyscale
 	sy := height/2 + (x+y)*sin30*xyscale - z*zscale
 
-	return sx, sy
+	return sx, sy, z
 }
 
 func f(x, y float64) float64 {
