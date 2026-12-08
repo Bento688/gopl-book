@@ -12,9 +12,21 @@ func main() {
 	// slug := s[strings.LastIndex(s, "/")+1:]
 	// removed := slug[:strings.LastIndex(slug, ".")]
 
-	processed := s[strings.LastIndex(s, "/") + 1 : strings.LastIndex(s, ".")]
-
 	// let's make the readability as absurd as possible
+	// processed := s[strings.LastIndex(s, "/")+1 : strings.LastIndex(s, ".")]
+
+	// the version from the book
+	processed := basename(s)
 
 	fmt.Println(processed)
+}
+
+// the version from the book
+func basename(s string) string {
+	slash := strings.LastIndex(s, "/") // -1 if "/" not found
+	s = s[slash+1:]
+	if dot := strings.LastIndex(s, "."); dot >= 0 {
+		s = s[:dot]
+	}
+	return s
 }
