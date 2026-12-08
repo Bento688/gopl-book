@@ -17,5 +17,4 @@ func comma(s string) string {
 		return s
 	}
 	return comma(s[:digits-3]) + "," + s[digits-3:]
-
 }
