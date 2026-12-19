@@ -2,6 +2,15 @@ package main
 
 import "fmt"
 
+type Currency int
+
+const (
+	USD Currency = iota
+	EUR
+	GBP
+	RMB
+)
+
 func main() {
 	var a [3]int
 	fmt.Println(a[0]) // first element of the array
@@ -28,4 +37,10 @@ func main() {
 	j := [...]int{1, 2, 3, 4}
 	fmt.Printf("Length of j: %d\n", len(j))
 	fmt.Printf("Type of j: %T\n", j)
+
+	// Hypothesis: these 2 arrays will just produce the same results from the same call
+	symbol := [...]string{USD: "$", EUR: "€", GBP: "£" , RMB: "¥"}
+	symbol2 := [...]string{"$", "€", "£" , "¥"}
+	fmt.Println(RMB, symbol[RMB])
+	fmt.Println(RMB, symbol2[RMB])
 }
