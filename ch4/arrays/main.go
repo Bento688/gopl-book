@@ -43,4 +43,7 @@ func main() {
 	symbol2 := [...]string{"$", "€", "£" , "¥"}
 	fmt.Println(RMB, symbol[RMB])
 	fmt.Println(RMB, symbol2[RMB])
+
+	r2 := [...]int{99: -1}
+	fmt.Println(r2[0], r2[10], r2[99])
 }
