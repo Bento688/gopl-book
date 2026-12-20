@@ -12,10 +12,13 @@ func main() {
 	// reverse(numsTwo)
 	numsTwo := []int{0, 1, 2, 3, 4, 5}
 	fmt.Printf("numsTwo initial: %v\n", numsTwo)
-	fmt.Printf("numsTwo after: %v\n\n", rotate(numsTwo, 2))
+	// fmt.Printf("numsTwo after: %v\n\n", rotate(numsTwo, 2))
+	rotateInPlace(numsTwo, 3)
+	fmt.Printf("numsTwo after: %v\n\n", numsTwo)
 }
 
 // single-pass solution
+// caveat: not in-place
 func rotate(slice []int, rotation int) []int {
 	// get up until n
 	headSlice := slice[:rotation]
@@ -26,6 +29,18 @@ func rotate(slice []int, rotation int) []int {
 	return slice
 }
 
+// not single pass fuck
+func rotateInPlace(slice []int, rotation int) {
+	for range rotation {
+		// always the frontmost element
+		for i := range len(slice) - 1 {
+			// swap between the 2
+			fmt.Printf("%d\t|\t%d\t|\t%d\t\n", rotation, slice[i], slice[i+1])
+			slice[i], slice[i+1] = slice[i+1], slice[i]
+		}
+	}
+}
+
 // // previous version of rotate
 // func reverse(s []int) {
 // 	// this is basically the two pointer method
@@ -34,5 +49,3 @@ func rotate(slice []int, rotation int) []int {
 // 		s[i], s[j] = s[j], s[i]
 // 	}
 // }
-
-
