@@ -4,10 +4,21 @@ package main
 import "fmt"
 
 func main() {
-	intSlice := []int{1, 2}
-	fmt.Printf("Slice: %v\n", intSlice)
-	intSlice = appendInt(intSlice, 3)
-	fmt.Printf("Slice after: %v\n", intSlice)
+	// intSlice := []int{1, 2}
+	// fmt.Printf("Slice: %v\n", intSlice)
+	// intSlice = appendInt(intSlice, 3)
+	// fmt.Printf("Slice after: %v\n", intSlice)
+
+	// THE COMMENTED OUT BLOCKS BELOW ARE USED FOR ILLUSTRATIVE
+	// PURPOSES I THINK
+	var x []int
+	// var x, y []int
+	for i := range 10 {
+		x = appendInt(x, i)
+		// y = appendInt(x, i)
+		fmt.Printf("%d  cap=%d\t%v\n", i, cap(x), x)
+		// x = y
+	}
 }
 
 // x = the current slice
@@ -17,7 +28,7 @@ func appendInt(x []int, y int) []int {
 	var z []int
 	zlen := len(x) + 1
 	// check the capacity
-	if zlen < cap(x) {
+	if zlen <= cap(x) {
 		// if len is still smaller than available capacity, then x capacity should be zlen
 		z = x[:zlen]
 	} else {
