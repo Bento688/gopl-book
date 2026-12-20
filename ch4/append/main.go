@@ -24,9 +24,9 @@ func main() {
 // x = the current slice
 // y = the element to be added to the slice
 // z = the new slice to return
-func appendInt(x []int, y int) []int {
+func appendInt(x []int, y ...int) []int {
 	var z []int
-	zlen := len(x) + 1
+	zlen := len(x) + len(y)
 	// check the capacity
 	if zlen <= cap(x) {
 		// if len is still smaller than available capacity, then x capacity should be zlen
@@ -41,6 +41,6 @@ func appendInt(x []int, y int) []int {
 		z = make([]int, zlen, zcap)
 		copy(z, x)
 	}
-	z[len(x)] = y
+	copy(z[len(x):], y)
 	return z
 }
