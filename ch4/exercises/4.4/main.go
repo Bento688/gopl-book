@@ -13,7 +13,7 @@ func main() {
 	numsTwo := []int{0, 1, 2, 3, 4, 5}
 	fmt.Printf("numsTwo initial: %v\n", numsTwo)
 	// fmt.Printf("numsTwo after: %v\n\n", rotate(numsTwo, 2))
-	rotateInPlace(numsTwo, 3)
+	rotateInPlaceSinglePass(numsTwo, 2)
 	fmt.Printf("numsTwo after: %v\n\n", numsTwo)
 }
 
@@ -35,8 +35,35 @@ func rotateInPlace(slice []int, rotation int) {
 		// always the frontmost element
 		for i := range len(slice) - 1 {
 			// swap between the 2
-			fmt.Printf("%d\t|\t%d\t|\t%d\t\n", rotation, slice[i], slice[i+1])
 			slice[i], slice[i+1] = slice[i+1], slice[i]
+		}
+	}
+}
+
+func rotateInPlaceSinglePass(slice []int, rotation int) {
+	n := len(slice)
+	if n == 0 {
+		return
+	}
+
+	rotation = rotation % n
+	moved := 0
+
+	for start := 0; moved < n; start++ {
+		current := start
+		temp := slice[current]
+
+		for {
+			destination := (current - rotation + n) % n
+
+			slice[destination], temp = temp, slice[destination]
+
+			current = destination
+			moved++
+
+			if current == start {
+				break
+			}
 		}
 	}
 }
