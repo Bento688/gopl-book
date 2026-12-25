@@ -8,9 +8,16 @@ import (
 
 func main() {
 	s := []byte("hello, 世界")
+	s2 := []byte("hello, 世界")
+
 	fmt.Println(string(s))
-	reverseUtf8([]byte(s))
+	fmt.Println(string(s2))
+
+	reverseUtf8(s)
+	reverseLinear(s2)
+
 	fmt.Println(string(s))
+	fmt.Println(string(s2))
 }
 
 func reverseUtf8(s []byte) {
@@ -41,5 +48,26 @@ func reverseUtf8(s []byte) {
 
 		left += rightSize
 		right -= leftSize
+	}
+}
+
+func reverseLinear(s []byte) {
+	for i := 0; i < len(s); {
+		_, size := utf8.DecodeRune(s[i:])
+
+		reverse(s[i : i+size])
+
+		i += size
+	}
+
+	reverse(s)
+}
+
+// original reverse
+func reverse(s []byte) {
+	// this is basically the two pointer method
+	// but we use Go's tuple assignment here
+	for i, j := 0, len(s)-1; i < j; i, j = i+1, j-1 {
+		s[i], s[j] = s[j], s[i]
 	}
 }
